@@ -1,4 +1,4 @@
-package com.coworking.repository;
+package com.coworking.repository.jpa;
 
 import com.coworking.model.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;

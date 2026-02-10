@@ -1,4 +1,4 @@
-package com.coworking.repository;
+package com.coworking.repository.mongo;
 
 import com.coworking.model.document.SystemLog;
 import org.springframework.data.mongodb.repository.MongoRepository;
