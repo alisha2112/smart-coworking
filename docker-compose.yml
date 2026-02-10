@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: coworking_postgres
+    environment:
+      POSTGRES_DB: coworking_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    restart: always
+
+  mongo:
+    image: mongo:latest
+    container_name: coworking_mongo
+    ports:
+      - "27018:27017"
+    restart: always
