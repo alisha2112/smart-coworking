@@ -1,0 +1,55 @@
+package com.coworking.service;
+
+import com.coworking.exception.ResourceConflictException;
+import com.coworking.model.entity.Booking;
+import com.coworking.model.entity.User;
+import com.coworking.model.entity.Workspace;
+import com.coworking.model.enums.BookingStatus;
+import com.coworking.repository.jpa.BookingRepository;
+import com.coworking.repository.jpa.UserRepository;
+import com.coworking.repository.jpa.WorkspaceRepository;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class BookingService {
+    private final BookingRepository bookingRepository;
+    private final UserRepository userRepository;
+    private final WorkspaceRepository workspaceRepository;
+
+    public void createBooking(Long userId, Long workspaceId, LocalDateTime start, LocalDateTime end) {
+        if (!start.isBefore(end)) {
+            throw new IllegalArgumentException("Start date must be before end date");
+        }
+
+        if (start.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("You can`t book for the past");
+        }
+
+        boolean isOccupied = bookingRepository.existsOverlappingBooking(workspaceId, start, end);
+
+        if (isOccupied) {
+            throw new ResourceConflictException("This interval is already taken. Try another one");
+        }
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + userId));
+
+        Workspace workspace = workspaceRepository.findById(workspaceId)
+                .orElseThrow(() -> new IllegalArgumentException("Workspace not found with id: " + workspaceId));
+
+        Booking booking = new Booking();
+        booking.setUser(user);
+        booking.setWorkspace(workspace);
+        booking.setStartTime(start);
+        booking.setEndTime(end);
+        booking.setStatus(BookingStatus.CONFIRMED);
+
+        bookingRepository.save(booking);
+    }
+}
