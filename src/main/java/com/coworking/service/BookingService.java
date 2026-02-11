@@ -21,6 +21,7 @@ public class BookingService {
     private final BookingRepository bookingRepository;
     private final UserRepository userRepository;
     private final WorkspaceRepository workspaceRepository;
+    private final LogService logService;
 
     public void createBooking(Long userId, Long workspaceId, LocalDateTime start, LocalDateTime end) {
         if (!start.isBefore(end)) {
@@ -51,5 +52,11 @@ public class BookingService {
         booking.setStatus(BookingStatus.CONFIRMED);
 
         bookingRepository.save(booking);
+
+        logService.logAction(
+                userId,
+                "BOOKING_CREATED",
+                "User booked workspace ID: " + workspaceId + " from " + start + " to " + end
+        );
     }
 }
