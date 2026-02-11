@@ -1,0 +1,24 @@
+package com.coworking.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
+import java.util.Map;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class WorkspaceResponseDTO {
+    private Long id;
+    private String name;
+    private String type;
+    private BigDecimal pricePerHour;
+    private Integer capacity;
+
+    private String description;
+    private Map<String, Object> amenities;
+}
