@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="bg-brand-50 flex flex-col min-h-screen">
+
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<main class="container mx-auto px-6 py-12 flex-grow">
+
+    <div class="text-center mb-16">
+        <p class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase mb-3">Our Collection</p>
+        <h2 class="font-serif text-4xl text-brand-900">Available Workspaces</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div th:each="ws : ${workspaces}" class="bg-white border border-gray-100 group hover:shadow-xl transition duration-500 ease-in-out flex flex-col">
+
+            <div class="h-64 overflow-hidden relative">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+                     alt="Workspace"
+                     class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+
+                <div class="absolute bottom-0 left-0 bg-white px-4 py-2 text-sm font-bold tracking-widest text-brand-900 border-t border-r border-gray-100">
+                    <span th:text="${ws.pricePerHour}"></span> UAH <span class="text-xs font-normal text-gray-400">/ HOUR</span>
+                </div>
+            </div>
+
+            <div class="p-8 flex-grow flex flex-col">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 th:text="${ws.name}" class="font-serif text-2xl text-brand-900"></h3>
+                    <span th:text="${ws.type}" class="text-xs font-bold text-gray-400 uppercase tracking-wide border border-gray-200 px-2 py-1 rounded-sm"></span>
+                </div>
+
+                <p th:text="${ws.description}" class="text-gray-500 text-sm leading-relaxed mb-6 flex-grow font-light line-clamp-3">
+                    Description...
+                </p>
+
+                <div class="mb-4 text-xs text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    Capacity: <span th:text="${ws.capacity}" class="text-brand-900 font-bold"></span> people
+                </div>
+
+                <a th:href="@{#}"
+                   class="block w-full text-center border border-brand-900 text-brand-900 py-3 text-xs font-bold uppercase tracking-widest hover:bg-brand-900 hover:text-white transition duration-300">
+                    View Details
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div th:if="${workspaces.empty}" class="text-center py-20">
+        <p class="text-gray-400 text-lg font-serif italic">No workspaces available yet.</p>
+        <p class="text-sm text-gray-500 mt-2">Please ask an administrator to add rooms via API.</p>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>
