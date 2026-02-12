@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="bg-brand-50 flex items-center justify-center h-screen">
+
+<div class="bg-white p-10 shadow-xl border border-gray-100 w-full max-w-md">
+    <h2 class="font-serif text-3xl text-brand-900 text-center mb-2">Join Us</h2>
+    <p class="text-xs text-gray-400 text-center uppercase tracking-widest mb-8">Create your account</p>
+
+    <div th:if="${error}" class="mb-4 p-3 bg-red-50 text-red-700 text-sm border-l-2 border-red-700">
+        <span th:text="${error}"></span>
+    </div>
+
+    <form th:action="@{/register}" method="post" class="space-y-6">
+        <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Full Name</label>
+            <input type="text" name="fullName" required
+                   class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent">
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Email</label>
+            <input type="email" name="email" required
+                   class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent">
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Password</label>
+            <input type="password" name="password" required
+                   class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent">
+        </div>
+
+        <button type="submit"
+                class="w-full bg-brand-900 text-white font-bold py-3 uppercase tracking-widest text-xs hover:bg-gray-800 transition duration-300 mt-4">
+            Створити акаунт
+        </button>
+    </form>
+
+    <div class="mt-6 text-center text-sm text-gray-500">
+        Вже є акаунт? <a href="/login" class="text-brand-900 font-bold hover:underline">Увійти</a>
+    </div>
+</div>
+
+</body>
+</html>
