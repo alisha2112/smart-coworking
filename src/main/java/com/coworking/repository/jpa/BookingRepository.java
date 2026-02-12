@@ -1,12 +1,14 @@
 package com.coworking.repository.jpa;
 
 import com.coworking.model.entity.Booking;
+import com.coworking.model.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Repository
 public interface BookingRepository extends JpaRepository<Booking, Long> {
@@ -16,4 +18,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     boolean existsOverlappingBooking(@Param("workspaceId") Long workspaceId,
                                      @Param("start")LocalDateTime start,
                                      @Param("end")LocalDateTime end);
+
+    List<Booking> findByUserOrderByStartTimeDesc(User user);
 }

@@ -1,6 +1,8 @@
 package com.coworking.controller;
 
 import com.coworking.dto.BookingRequestDTO;
+import com.coworking.model.entity.Booking;
+import com.coworking.service.BookingService;
 import com.coworking.service.WorkspaceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -9,11 +11,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.security.Principal;
+import java.util.List;
+
 @Controller
 @RequestMapping
 @RequiredArgsConstructor
 public class WorkspacePageController {
     private final WorkspaceService workspaceService;
+    private final BookingService bookingService;
 
     @GetMapping("/catalog")
     public String showCatalog(Model model) {
@@ -29,7 +35,9 @@ public class WorkspacePageController {
     }
 
     @GetMapping("/my-bookings")
-    public String myBookings() {
+    public String myBookings(Model model, Principal principal) {
+        List<Booking> bookings = bookingService.getUserBookings(principal.getName());
+        model.addAttribute("bookings", bookings);
         return "my-bookings";
     }
 }

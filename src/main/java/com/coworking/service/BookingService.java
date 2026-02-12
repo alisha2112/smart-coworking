@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -58,5 +59,12 @@ public class BookingService {
                 "BOOKING_CREATED",
                 "User booked workspace ID: " + workspaceId + " from " + start + " to " + end
         );
+    }
+
+    public List<Booking> getUserBookings(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        return bookingRepository.findByUserOrderByStartTimeDesc(user);
     }
 }

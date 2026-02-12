@@ -1,21 +1,87 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/head :: head}"></head>
-<body class="bg-brand-50">
+
+<body class="bg-brand-50 flex flex-col min-h-screen">
+
 <nav th:replace="~{fragments/header :: header}"></nav>
 
-<div class="container mx-auto p-12 text-center">
-    <h1 class="text-3xl font-serif text-brand-900 mb-4">My Bookings</h1>
+<main class="container mx-auto px-6 py-12 flex-grow">
 
-    <div th:if="${successMessage}" class="bg-green-100 text-green-800 p-4 rounded mb-4 inline-block">
-        <span th:text="${successMessage}"></span>
+    <div class="max-w-4xl mx-auto">
+        <h1 class="font-serif text-3xl text-brand-900 mb-2">My Bookings</h1>
+        <p class="text-gray-500 text-sm mb-8">History of your workspace reservations.</p>
+
+        <div th:if="${successMessage}" class="mb-6 bg-green-50 border-l-4 border-green-500 p-4 text-green-700 text-sm">
+            <span th:text="${successMessage}"></span>
+        </div>
+
+        <div class="bg-white shadow-xl border border-gray-100 overflow-hidden rounded-sm">
+
+            <div th:if="${bookings.empty}" class="p-8 text-center text-gray-500">
+                You haven't booked any workspaces yet.
+                <a href="/catalog" class="text-brand-900 font-bold underline hover:no-underline ml-1">Explore Catalog</a>
+            </div>
+
+            <table th:unless="${bookings.empty}" class="min-w-full leading-normal">
+                <thead>
+                <tr>
+                    <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-50 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
+                        Workspace
+                    </th>
+                    <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-50 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
+                        Date & Time
+                    </th>
+                    <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-50 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
+                        Status
+                    </th>
+                    <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-50 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">
+                        Action
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="booking : ${bookings}" class="hover:bg-gray-50 transition duration-150">
+                    <td class="px-5 py-5 border-b border-gray-200 text-sm">
+                        <div class="flex items-center">
+                            <div class="ml-3">
+                                <p th:text="${booking.workspace.name}" class="text-brand-900 font-bold font-serif whitespace-no-wrap"></p>
+                                <p th:text="${booking.workspace.type}" class="text-gray-400 text-xs uppercase"></p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-5 border-b border-gray-200 text-sm">
+                        <p class="text-gray-900 whitespace-no-wrap">
+                            <span th:text="${#temporals.format(booking.startTime, 'dd MMM yyyy')}"></span>
+                        </p>
+                        <p class="text-gray-500 text-xs">
+                            <span th:text="${#temporals.format(booking.startTime, 'HH:mm')}"></span> -
+                            <span th:text="${#temporals.format(booking.endTime, 'HH:mm')}"></span>
+                        </p>
+                    </td>
+
+                    <td class="px-5 py-5 border-b border-gray-200 text-sm">
+                            <span class="relative inline-block px-3 py-1 font-semibold leading-tight rounded-full"
+                                  th:classappend="${booking.status.name() == 'CONFIRMED' ? 'text-green-900 bg-green-200' : 'text-red-900 bg-red-200'}">
+                                <span aria-hidden class="absolute inset-0 opacity-50 rounded-full"></span>
+                                <span class="relative text-xs tracking-wide uppercase" th:text="${booking.status}"></span>
+                            </span>
+                    </td>
+
+                    <td class="px-5 py-5 border-b border-gray-200 text-sm text-right">
+                        <a th:href="@{/workspaces/{id}(id=${booking.workspace.id})}" class="text-brand-900 hover:text-gray-600 font-bold text-xs uppercase tracking-widest">
+                            View Room
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
+</main>
 
-    <p class="text-gray-500">List of bookings will appear here soon...</p>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 
-    <a href="/catalog" class="mt-6 inline-block bg-brand-900 text-white px-6 py-3 text-xs font-bold uppercase tracking-widest">
-        Book Another Room
-    </a>
-</div>
 </body>
 </html>
