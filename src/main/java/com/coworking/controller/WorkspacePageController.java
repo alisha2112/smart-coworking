@@ -27,4 +27,9 @@ public class WorkspacePageController {
         model.addAttribute("bookingRequest", new BookingRequestDTO());
         return "details";
     }
+
+    @GetMapping("/my-bookings")
+    public String myBookings() {
+        return "my-bookings";
+    }
 }

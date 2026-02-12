@@ -81,6 +81,10 @@
                     </div>
                 </div>
 
+                <div th:if="${errorMessage}" class="mb-4 p-3 bg-red-50 border-l-2 border-red-500 text-red-700 text-sm">
+                    <strong class="block font-bold">Error:</strong>
+                    <span th:text="${errorMessage}">This time is already taken.</span>
+                </div>
                 <form th:action="@{/bookings/create}" method="post" th:object="${bookingRequest}" class="space-y-4">
 
                     <input type="hidden" name="workspaceId" th:value="${workspace.id}">

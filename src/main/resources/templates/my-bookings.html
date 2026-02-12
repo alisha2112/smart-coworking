@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body class="bg-brand-50">
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<div class="container mx-auto p-12 text-center">
+    <h1 class="text-3xl font-serif text-brand-900 mb-4">My Bookings</h1>
+
+    <div th:if="${successMessage}" class="bg-green-100 text-green-800 p-4 rounded mb-4 inline-block">
+        <span th:text="${successMessage}"></span>
+    </div>
+
+    <p class="text-gray-500">List of bookings will appear here soon...</p>
+
+    <a href="/catalog" class="mt-6 inline-block bg-brand-900 text-white px-6 py-3 text-xs font-bold uppercase tracking-widest">
+        Book Another Room
+    </a>
+</div>
+</body>
+</html>
