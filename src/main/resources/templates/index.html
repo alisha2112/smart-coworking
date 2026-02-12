@@ -1,13 +1,35 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Smart Coworking</title>
-</head>
-<body>
-<div style="text-align: center; margin-top: 50px;">
-    <h1>Hello, Coworking!</h1>
-    <p>Вітаємо в системі бронювання.</p>
-</div>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="flex flex-col min-h-screen bg-brand-50 text-brand-800 font-sans antialiased">
+
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<main class="flex-grow flex items-center justify-center">
+    <div class="container mx-auto px-4 text-center">
+
+        <p class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase mb-4">
+            Established 2026
+        </p>
+
+        <h1 class="font-serif text-5xl md:text-6xl text-brand-900 mb-6 leading-tight">
+            The Art of <br> <span class="italic text-gray-600">Productive Work</span>
+        </h1>
+
+        <p class="text-lg text-gray-500 mb-10 max-w-xl mx-auto font-light leading-relaxed">
+            Ми об'єднуємо елегантність традиційного офісу з передовими технологіями бронювання.
+            Ваш ідеальний простір чекає.
+        </p>
+
+        <a href="/workspaces" class="inline-block px-10 py-4 bg-brand-900 text-white text-sm font-bold tracking-widest uppercase hover:bg-gray-800 transition duration-300">
+            Переглянути кімнати
+        </a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
 </body>
 </html>

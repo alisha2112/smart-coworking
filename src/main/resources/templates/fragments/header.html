@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="header" class="bg-white text-brand-800 py-5 border-b border-gray-100">
+    <div class="container mx-auto px-6 flex justify-between items-center">
+        <a href="/" class="font-serif text-2xl font-semibold tracking-wide text-brand-900 hover:opacity-80 transition">
+            SMART COWORKING
+        </a>
+
+        <div class="flex items-center space-x-8 text-sm font-medium tracking-wide uppercase">
+            <a href="/workspaces" class="hover:text-gray-500 transition">Кімнати</a>
+
+            <a sec:authorize="isAuthenticated()" href="/my-bookings" class="hover:text-gray-500 transition">
+                Бронювання
+            </a>
+
+            <div sec:authorize="!isAuthenticated()" class="flex items-center space-x-6">
+                <a href="/login" class="hover:text-gray-500 transition">Вхід</a>
+                <a href="/register" class="px-6 py-2 bg-brand-900 text-white hover:bg-gray-700 transition duration-300">
+                    Реєстрація
+                </a>
+            </div>
+
+            <div sec:authorize="isAuthenticated()" class="flex items-center space-x-6">
+                <span class="text-xs text-gray-400 tracking-widest uppercase flex items-center">
+                    Вітаємо, <span sec:authentication="name" class="ml-1 text-brand-900 font-bold border-b border-gray-200 pb-0.5">User</span>
+                </span>
+
+                <span class="text-gray-300 font-light">|</span>
+
+                <form th:action="@{/logout}" method="post" class="inline-flex">
+                    <button type="submit" class="hover:text-red-700 transition duration-300 uppercase tracking-wide">
+                        Вихід
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
