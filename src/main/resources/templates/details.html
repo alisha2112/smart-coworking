@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="bg-brand-50 flex flex-col min-h-screen">
+
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<main class="container mx-auto px-6 py-12 flex-grow">
+
+    <a href="/catalog" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-brand-900 mb-8 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+        </svg>
+        Back to Catalog
+    </a>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+        <div class="lg:col-span-2 space-y-8">
+
+            <div class="h-96 overflow-hidden rounded-sm shadow-sm">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                     alt="Workspace"
+                     class="w-full h-full object-cover">
+            </div>
+
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <h1 th:text="${workspace.name}" class="font-serif text-4xl text-brand-900 leading-tight"></h1>
+                    <span th:text="${workspace.type}" class="px-3 py-1 border border-gray-200 text-xs font-bold text-gray-400 uppercase tracking-widest rounded-sm"></span>
+                </div>
+
+                <div class="flex items-center space-x-6 text-sm text-gray-500 mb-6">
+                    <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        Up to <span th:text="${workspace.capacity}" class="font-bold mx-1"></span> people
+                    </span>
+                    <span class="flex items-center">
+                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                         Kyiv, Main Office
+                    </span>
+                </div>
+
+                <h3 class="font-serif text-xl text-brand-900 mb-3">About this space</h3>
+                <p th:text="${workspace.description}" class="text-gray-600 leading-relaxed font-light">
+                    Description...
+                </p>
+            </div>
+
+            <hr class="border-gray-100">
+
+            <div>
+                <h3 class="font-serif text-xl text-brand-900 mb-6">Amenities</h3>
+
+                <p th:if="${workspace.amenities == null || workspace.amenities.isEmpty()}" class="text-gray-400 italic text-sm">
+                    No specific amenities listed.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div th:each="entry : ${workspace.amenities}" class="flex items-center space-x-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-50 flex items-center justify-center text-brand-900">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span th:text="${entry.key}" class="text-sm font-medium text-gray-700">WiFi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-1">
+            <div class="bg-white p-8 border border-gray-100 shadow-xl sticky top-6">
+
+                <div class="flex justify-between items-end mb-6 border-b border-gray-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Price</span>
+                        <div class="flex items-baseline">
+                            <span th:text="${workspace.pricePerHour}" class="text-3xl font-serif text-brand-900 mr-1"></span>
+                            <span class="text-sm text-gray-500">UAH / hour</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form th:action="@{/bookings/create}" method="post" th:object="${bookingRequest}" class="space-y-4">
+
+                    <input type="hidden" name="workspaceId" th:value="${workspace.id}">
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Start Time</label>
+                        <input type="datetime-local" th:field="*{startTime}" required
+                               class="w-full bg-gray-50 border border-gray-200 text-gray-700 py-2 px-3 focus:outline-none focus:border-brand-900 focus:bg-white transition text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">End Time</label>
+                        <input type="datetime-local" th:field="*{endTime}" required
+                               class="w-full bg-gray-50 border border-gray-200 text-gray-700 py-2 px-3 focus:outline-none focus:border-brand-900 focus:bg-white transition text-sm">
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-900 text-white font-bold py-3 uppercase tracking-widest text-xs hover:bg-gray-800 transition duration-300 shadow-lg mt-4">
+                        Reserve Now
+                    </button>
+
+                    <p class="text-center text-xs text-gray-400 mt-2">
+                        You won't be charged yet.
+                    </p>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

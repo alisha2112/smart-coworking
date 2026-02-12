@@ -44,7 +44,7 @@
                     Capacity: <span th:text="${ws.capacity}" class="text-brand-900 font-bold"></span> people
                 </div>
 
-                <a th:href="@{#}"
+                <a th:href="@{/workspaces/{id}(id=${ws.id})}"
                    class="block w-full text-center border border-brand-900 text-brand-900 py-3 text-xs font-bold uppercase tracking-widest hover:bg-brand-900 hover:text-white transition duration-300">
                     View Details
                 </a>

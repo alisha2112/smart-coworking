@@ -10,6 +10,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -62,5 +63,23 @@ public class WorkspaceService {
                             .build();
                 })
                 .collect(Collectors.toList());
+    }
+
+    public WorkspaceResponseDTO getWorkspaceById(Long id) {
+        Workspace ws = workspaceRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Workspace not found: " + id));
+
+        WorkspaceDetail detail = workspaceDetailRepository.findByWorkspaceId(id)
+                .orElse(new WorkspaceDetail());
+
+        return WorkspaceResponseDTO.builder()
+                .id(ws.getId())
+                .name(ws.getName())
+                .type(ws.getType())
+                .pricePerHour(ws.getPricePerHour())
+                .capacity(ws.getCapacity())
+                .description(detail.getDescription() != null ? detail.getDescription() : "No description available.")
+                .amenities(detail.getAmenities() != null ? detail.getAmenities() : Collections.emptyMap())
+                .build();
     }
 }

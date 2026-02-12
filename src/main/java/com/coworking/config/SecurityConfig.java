@@ -29,7 +29,7 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/register","/css/**", "/js/**", "/images/**","/favicon.ico", "/error").permitAll()
+                        .requestMatchers("/", "/catalog", "/workspaces/**","/login", "/register","/css/**", "/js/**", "/images/**","/favicon.ico", "/error").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -39,9 +39,10 @@ public class SecurityConfig {
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .logoutSuccessUrl("/login?logout")
+                        .logoutSuccessUrl("/")
                         .permitAll()
-                );
+                )
+                .httpBasic(basic -> {});;
 
         return http.build();
     }
