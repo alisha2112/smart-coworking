@@ -67,4 +67,8 @@ public class BookingService {
 
         return bookingRepository.findByUserOrderByStartTimeDesc(user);
     }
+
+    public List<Booking> getAllBookings() {
+        return bookingRepository.findAllByOrderByStartTimeDesc();
+    }
 }

@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -21,5 +22,9 @@ public class LogService {
                 .build();
 
         systemLogRepository.save(log);
+    }
+
+    public List<SystemLog> getAllLogs() {
+        return systemLogRepository.findAllByOrderByTimestampDesc();
     }
 }

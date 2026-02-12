@@ -9,10 +9,15 @@
         </a>
 
         <div class="flex items-center space-x-8 text-sm font-medium tracking-wide uppercase">
+
             <a href="/catalog" class="hover:text-gray-500 transition">Кімнати</a>
 
             <a sec:authorize="isAuthenticated()" href="/my-bookings" class="hover:text-gray-500 transition">
                 Бронювання
+            </a>
+
+            <a sec:authorize="hasRole('ADMIN')" href="/admin" class="hover:text-gray-500 transition">
+                Дашборд
             </a>
 
             <div sec:authorize="!isAuthenticated()" class="flex items-center space-x-6">

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<main class="container mx-auto px-6 py-8 flex-grow">
+
+    <h1 class="font-serif text-3xl text-brand-900 mb-8 border-b border-gray-300 pb-4">
+        Admin Dashboard <span class="text-sm font-sans text-gray-500 font-normal ml-4">System Overview</span>
+    </h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <div class="bg-white shadow-lg rounded-sm overflow-hidden">
+            <div class="bg-brand-900 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                <h2 class="text-white font-bold uppercase tracking-widest text-xs">All Bookings (SQL)</h2>
+                <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">Live Data</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-500">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3">User</th>
+                        <th class="px-6 py-3">Room</th>
+                        <th class="px-6 py-3">Date</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="b : ${bookings}" class="bg-white border-b hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap" th:text="${b.user.email}"></td>
+                        <td class="px-6 py-4" th:text="${b.workspace.name}"></td>
+                        <td class="px-6 py-4">
+                            <span th:text="${#temporals.format(b.startTime, 'dd-MM HH:mm')}"></span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-gray-900 shadow-lg rounded-sm overflow-hidden text-gray-300 font-mono">
+            <div class="bg-black px-6 py-4 border-b border-gray-800 flex justify-between items-center">
+                <h2 class="text-green-400 font-bold uppercase tracking-widest text-xs">System Logs (NoSQL)</h2>
+                <span class="text-xs text-gray-500">MongoDB Stream</span>
+            </div>
+
+            <div class="overflow-y-auto max-h-[500px] p-4 space-y-3">
+                <div th:each="log : ${logs}" class="border-l-2 border-green-500 pl-3">
+                    <div class="flex justify-between text-xs text-gray-500 mb-1">
+                        <span th:text="${#temporals.format(log.timestamp, 'yyyy-MM-dd HH:mm:ss')}"></span>
+                        <span th:text="${log.action}" class="text-green-400 font-bold"></span>
+                    </div>
+                    <p class="text-xs text-gray-300 break-words" th:text="${log.details}"></p>
+                    <p class="text-[10px] text-gray-600 mt-1">User ID: <span th:text="${log.userId}"></span></p>
+                </div>
+
+                <div th:if="${logs.empty}" class="text-center py-10 text-gray-600">
+                    No logs recorded yet.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>
