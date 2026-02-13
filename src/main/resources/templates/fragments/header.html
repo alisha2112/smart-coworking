@@ -2,40 +2,62 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
-<nav th:fragment="header" class="bg-white text-brand-800 py-5 border-b border-gray-100">
+<nav th:fragment="header" class="bg-white text-brand-800 py-5 border-b border-gray-100 sticky top-0 z-50">
     <div class="container mx-auto px-6 flex justify-between items-center">
-        <a href="/" class="font-serif text-2xl font-semibold tracking-wide text-brand-900 hover:opacity-80 transition">
+        <a href="/" class="font-serif text-2xl font-semibold tracking-wide text-brand-900 hover:opacity-80 transition flex items-center">
             SMART COWORKING
         </a>
 
         <div class="flex items-center space-x-8 text-sm font-medium tracking-wide uppercase">
 
-            <a href="/catalog" class="hover:text-gray-500 transition">Кімнати</a>
+            <a href="/catalog" class="flex items-center hover:text-gray-500 transition group text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 text-gray-400 group-hover:text-brand-900 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+                Кімнати
+            </a>
 
-            <a sec:authorize="isAuthenticated()" href="/my-bookings" class="hover:text-gray-500 transition">
+            <a sec:authorize="isAuthenticated()" href="/my-bookings" class="flex items-center hover:text-gray-500 transition group text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 text-gray-400 group-hover:text-brand-900 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
                 Бронювання
             </a>
 
-            <a sec:authorize="hasRole('ADMIN')" href="/admin" class="hover:text-gray-500 transition">
+            <a sec:authorize="hasRole('ADMIN')" href="/admin" class="flex items-center hover:text-red-800 transition group text-red-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+                </svg>
                 Дашборд
             </a>
 
+            <div class="h-4 w-px bg-gray-200"></div>
+
             <div sec:authorize="!isAuthenticated()" class="flex items-center space-x-6">
-                <a href="/login" class="hover:text-gray-500 transition">Вхід</a>
-                <a href="/register" class="px-6 py-2 bg-brand-900 text-white hover:bg-gray-700 transition duration-300">
+                <a href="/login" class="flex items-center hover:text-brand-900 transition text-gray-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                    </svg>
+                    Вхід
+                </a>
+                <a href="/register" class="px-6 py-2 bg-brand-900 text-white hover:bg-gray-700 transition duration-300 shadow-sm flex items-center">
                     Реєстрація
                 </a>
             </div>
 
             <div sec:authorize="isAuthenticated()" class="flex items-center space-x-6">
                 <span class="text-xs text-gray-400 tracking-widest uppercase flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
                     Вітаємо, <span sec:authentication="name" class="ml-1 text-brand-900 font-bold border-b border-gray-200 pb-0.5">User</span>
                 </span>
 
-                <span class="text-gray-300 font-light">|</span>
-
                 <form th:action="@{/logout}" method="post" class="inline-flex">
-                    <button type="submit" class="hover:text-red-700 transition duration-300 uppercase tracking-wide">
+                    <button type="submit" class="flex items-center hover:text-red-700 transition duration-300 uppercase tracking-wide text-gray-400 group">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 group-hover:text-red-700 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
                         Вихід
                     </button>
                 </form>
