@@ -5,7 +5,10 @@ import com.coworking.dto.WorkspaceRequestDTO;
 import com.coworking.dto.WorkspaceResponseDTO;
 import com.coworking.model.document.Review;
 import com.coworking.model.document.WorkspaceDetail;
+import com.coworking.model.entity.User;
 import com.coworking.model.entity.Workspace;
+import com.coworking.repository.jpa.BookingRepository;
+import com.coworking.repository.jpa.UserRepository;
 import com.coworking.repository.jpa.WorkspaceRepository;
 import com.coworking.repository.mongo.WorkspaceDetailRepository;
 import jakarta.transaction.Transactional;
@@ -25,6 +28,8 @@ import java.util.stream.Collectors;
 public class WorkspaceService {
     private final WorkspaceRepository workspaceRepository;
     private final WorkspaceDetailRepository workspaceDetailRepository;
+    private final UserRepository userRepository;
+    private final BookingRepository bookingRepository;
 
     @Transactional
     public void createWorkspace(WorkspaceRequestDTO dto) {
@@ -99,10 +104,20 @@ public class WorkspaceService {
                 .reviewCount(reviewCount)
                 .description(detail.getDescription() != null ? detail.getDescription() : "No description available.")
                 .amenities(detail.getAmenities() != null ? detail.getAmenities() : Collections.emptyMap())
+                .reviews(detail.getReviews() != null ? detail.getReviews() : new ArrayList<>())
                 .build();
     }
 
     public void addReview(Long workspaceId, ReviewRequestDTO dto, String authorName) {
+        User user = userRepository.findByEmail(authorName)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        boolean hasBooking = bookingRepository.existsByUserIdAndWorkspaceId(user.getId(), workspaceId);
+
+        if (!hasBooking) {
+            throw new IllegalArgumentException("Ви не можете залишити відгук, оскільки не бронювали цю кімнату.");
+        }
+
         WorkspaceDetail detail = workspaceDetailRepository.findByWorkspaceId(workspaceId)
                 .orElse(new WorkspaceDetail());
 
@@ -111,7 +126,7 @@ public class WorkspaceService {
         }
 
         Review review = new Review();
-        review.setAuthor(authorName);
+        review.setAuthor(user.getFullName() != null ? user.getFullName() : authorName);
         review.setRating(dto.getRating());
         review.setComment(dto.getComment());
         review.setTimestamp(LocalDateTime.now());
@@ -123,5 +138,14 @@ public class WorkspaceService {
         }
 
         workspaceDetailRepository.save(detail);
+    }
+
+    public boolean canReview(Long workspaceId, String userEmail) {
+        User user = userRepository.findByEmail(userEmail)
+                .orElse(null);
+
+        if (user == null) return false;
+
+        return bookingRepository.existsByUserIdAndWorkspaceId(user.getId(), workspaceId);
     }
 }

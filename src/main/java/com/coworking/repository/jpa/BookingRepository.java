@@ -21,4 +21,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     List<Booking> findByUserOrderByStartTimeDesc(User user);
     List<Booking> findAllByOrderByStartTimeDesc();
+
+    @Query("SELECT COUNT(b) > 0 FROM Booking b WHERE b.user.id = :userId AND b.workspace.id = :workspaceId")
+    boolean existsByUserIdAndWorkspaceId(Long userId, Long workspaceId);
 }

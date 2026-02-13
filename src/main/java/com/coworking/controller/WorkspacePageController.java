@@ -28,9 +28,17 @@ public class WorkspacePageController {
     }
 
     @GetMapping("/workspaces/{id}")
-    public String showWorkspaceDetails(@PathVariable Long id, Model model) {
+    public String showWorkspaceDetails(@PathVariable Long id, Model model, Principal principal) {
         model.addAttribute("workspace", workspaceService.getWorkspaceById(id));
         model.addAttribute("bookingRequest", new BookingRequestDTO());
+
+        boolean canReview = false;
+        if (principal != null) {
+            canReview = workspaceService.canReview(id, principal.getName());
+        }
+
+        model.addAttribute("canReview", canReview);
+
         return "details";
     }
 

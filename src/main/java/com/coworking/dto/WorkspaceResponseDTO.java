@@ -1,11 +1,13 @@
 package com.coworking.dto;
 
+import com.coworking.model.document.Review;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -24,4 +26,5 @@ public class WorkspaceResponseDTO {
 
     private Double averageRating;
     private Integer reviewCount;
+    private List<Review> reviews;
 }
