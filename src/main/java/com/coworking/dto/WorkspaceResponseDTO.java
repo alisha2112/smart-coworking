@@ -21,4 +21,7 @@ public class WorkspaceResponseDTO {
 
     private String description;
     private Map<String, Object> amenities;
+
+    private Double averageRating;
+    private Integer reviewCount;
 }

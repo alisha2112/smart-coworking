@@ -1,7 +1,9 @@
 package com.coworking.service;
 
+import com.coworking.dto.ReviewRequestDTO;
 import com.coworking.dto.WorkspaceRequestDTO;
 import com.coworking.dto.WorkspaceResponseDTO;
+import com.coworking.model.document.Review;
 import com.coworking.model.document.WorkspaceDetail;
 import com.coworking.model.entity.Workspace;
 import com.coworking.repository.jpa.WorkspaceRepository;
@@ -10,6 +12,8 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -72,14 +76,52 @@ public class WorkspaceService {
         WorkspaceDetail detail = workspaceDetailRepository.findByWorkspaceId(id)
                 .orElse(new WorkspaceDetail());
 
+        double averageRating = 0.0;
+        int reviewCount = 0;
+
+        if (detail.getReviews() != null && !detail.getReviews().isEmpty()) {
+            reviewCount = detail.getReviews().size();
+            averageRating = detail.getReviews().stream()
+                    .mapToInt(Review::getRating)
+                    .average()
+                    .orElse(0.0);
+        }
+
+        averageRating = Math.round(averageRating * 10.0) / 10.0;
+
         return WorkspaceResponseDTO.builder()
                 .id(ws.getId())
                 .name(ws.getName())
                 .type(ws.getType())
                 .pricePerHour(ws.getPricePerHour())
                 .capacity(ws.getCapacity())
+                .averageRating(averageRating)
+                .reviewCount(reviewCount)
                 .description(detail.getDescription() != null ? detail.getDescription() : "No description available.")
                 .amenities(detail.getAmenities() != null ? detail.getAmenities() : Collections.emptyMap())
                 .build();
+    }
+
+    public void addReview(Long workspaceId, ReviewRequestDTO dto, String authorName) {
+        WorkspaceDetail detail = workspaceDetailRepository.findByWorkspaceId(workspaceId)
+                .orElse(new WorkspaceDetail());
+
+        if (detail.getReviews() == null) {
+            detail.setReviews(new ArrayList<>());
+        }
+
+        Review review = new Review();
+        review.setAuthor(authorName);
+        review.setRating(dto.getRating());
+        review.setComment(dto.getComment());
+        review.setTimestamp(LocalDateTime.now());
+
+        detail.getReviews().add(review);
+
+        if (detail.getWorkspaceId() == null) {
+            detail.setWorkspaceId(workspaceId);
+        }
+
+        workspaceDetailRepository.save(detail);
     }
 }
