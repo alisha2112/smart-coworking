@@ -51,6 +51,8 @@
                         <th class="px-6 py-3">User</th>
                         <th class="px-6 py-3">Room</th>
                         <th class="px-6 py-3">Date</th>
+                        <th class="px-6 py-3">Status</th>
+                        <th class="px-6 py-3 text-right">Action</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -59,6 +61,26 @@
                         <td class="px-6 py-4" th:text="${b.workspace.name}"></td>
                         <td class="px-6 py-4">
                             <span th:text="${#temporals.format(b.startTime, 'dd-MM HH:mm')}"></span>
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <span th:class="${b.status.name() == 'CONFIRMED'} ? 'bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded' : 'bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded'"
+                                  th:text="${b.status}">
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4 text-right">
+                            <form th:if="${b.status.name() == 'CONFIRMED'}"
+                                  th:action="@{/admin/bookings/{id}/cancel(id=${b.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Скасувати це бронювання?');">
+                                <button type="submit" class="text-red-600 hover:text-red-900 font-bold text-xs uppercase hover:underline">
+                                    Cancel
+                                </button>
+                            </form>
+                            <span th:unless="${b.status.name() == 'CONFIRMED'}" class="text-gray-300 text-xs italic">
+                                -
+                            </span>
                         </td>
                     </tr>
                     </tbody>

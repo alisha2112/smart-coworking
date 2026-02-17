@@ -104,4 +104,16 @@ public class AdminController {
 
         return "redirect:/admin";
     }
+
+    @PostMapping("/bookings/{id}/cancel")
+    public String cancelBooking(@PathVariable Long id,
+                                org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+        try {
+            bookingService.cancelBooking(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Бронювання успішно скасовано.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Помилка при скасуванні: " + e.getMessage());
+        }
+        return "redirect:/admin";
+    }
 }
