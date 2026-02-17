@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="bg-brand-50 flex flex-col min-h-screen text-brand-900">
+
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<main class="flex-grow container mx-auto px-6 py-12">
+
+    <div class="max-w-2xl mx-auto bg-white p-8 border border-gray-100 shadow-xl rounded-sm">
+
+        <div class="mb-8 border-b border-gray-100 pb-4 flex justify-between items-center">
+            <h1 class="font-serif text-3xl text-brand-900">Add New Workspace</h1>
+            <a href="/admin" class="text-xs font-bold text-gray-400 uppercase tracking-widest hover:text-brand-900 transition">Back to Dashboard</a>
+        </div>
+
+        <form th:action="@{/admin/workspaces}" method="post" th:object="${workspace}" class="space-y-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Workspace Name</label>
+                    <input type="text" th:field="*{name}" required
+                           class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent placeholder-gray-300"
+                           placeholder="e.g. Creative Studio B">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Type</label>
+                    <select th:field="*{type}" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 bg-transparent">
+                        <option value="DESK">Open Space Desk</option>
+                        <option value="MEETING_ROOM">Meeting Room</option>
+                        <option value="PRIVATE_OFFICE">Private Office</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Capacity (people)</label>
+                    <input type="number" th:field="*{capacity}" required min="1"
+                           class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Price per Hour (UAH)</label>
+                    <input type="number" th:field="*{pricePerHour}" required step="0.01" min="0"
+                           class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent">
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-gray-100">
+                <h3 class="text-sm font-bold text-brand-900 uppercase tracking-widest mb-4">Details & Amenities</h3>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Description</label>
+                    <textarea th:field="*{description}" rows="4" required
+                              class="w-full border border-gray-200 p-3 focus:outline-none focus:border-brand-900 transition bg-gray-50 text-sm"
+                              placeholder="Describe the atmosphere, equipment, and view..."></textarea>
+                </div>
+
+                <label class="block text-xs font-bold text-gray-500 uppercase mb-3">Amenities Included</label>
+                <div class="grid grid-cols-2 gap-4">
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" name="amenityItems" value="WiFi" class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
+                        <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">High-Speed WiFi</span>
+                    </label>
+
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" name="amenityItems" value="Coffee" class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
+                        <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">Unlimited Coffee</span>
+                    </label>
+
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" name="amenityItems" value="Projector" class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
+                        <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">Projector / Screen</span>
+                    </label>
+
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" name="amenityItems" value="Whiteboard" class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
+                        <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">Whiteboard</span>
+                    </label>
+
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" name="amenityItems" value="AC" class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
+                        <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">Air Conditioning</span>
+                    </label>
+
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" name="amenityItems" value="Printer" class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
+                        <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">Printer / Scanner</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="pt-6">
+                <button type="submit" class="w-full bg-brand-900 text-white font-bold py-4 uppercase tracking-widest text-xs hover:bg-gray-800 transition duration-300 shadow-lg">
+                    Create Workspace
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>
