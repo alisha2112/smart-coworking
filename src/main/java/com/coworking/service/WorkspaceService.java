@@ -50,6 +50,30 @@ public class WorkspaceService {
         workspaceDetailRepository.save(detail);
     }
 
+    @Transactional
+    public void updateWorkspace(Long id, WorkspaceRequestDTO dto) {
+        Workspace workspace = workspaceRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Workspace not found"));
+
+        workspace.setName(dto.getName());
+        workspace.setType(dto.getType());
+        workspace.setPricePerHour(dto.getPricePerHour());
+        workspace.setCapacity(dto.getCapacity());
+        workspaceRepository.save(workspace);
+
+        WorkspaceDetail detail = workspaceDetailRepository.findByWorkspaceId(id)
+                .orElse(new WorkspaceDetail());
+
+        if (detail.getWorkspaceId() == null) {
+            detail.setWorkspaceId(id);
+        }
+
+        detail.setDescription(dto.getDescription());
+        detail.setAmenities(dto.getAmenities());
+
+        workspaceDetailRepository.save(detail);
+    }
+
     public List<WorkspaceResponseDTO> getAllWorkspaces() {
         List<Workspace> workspaces = workspaceRepository.findAll();
         List<WorkspaceDetail> details = workspaceDetailRepository.findAll();

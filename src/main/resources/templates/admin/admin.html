@@ -76,7 +76,42 @@
             </div>
         </div>
 
+    </div> <div class="mt-8 bg-white shadow-lg rounded-sm overflow-hidden">
+    <div class="bg-brand-900 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+        <h2 class="text-white font-bold uppercase tracking-widest text-xs">Workspaces Management</h2>
+        <a href="/admin/workspaces/new" class="bg-white text-brand-900 text-xs font-bold px-3 py-1 rounded hover:bg-gray-200 transition">
+            + Add New
+        </a>
     </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-500">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <tr>
+                <th class="px-6 py-3">ID</th>
+                <th class="px-6 py-3">Name</th>
+                <th class="px-6 py-3">Type</th>
+                <th class="px-6 py-3">Price</th>
+                <th class="px-6 py-3 text-right">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="ws : ${workspaces}" class="bg-white border-b hover:bg-gray-50">
+                <td class="px-6 py-4" th:text="${ws.id}">1</td>
+                <td class="px-6 py-4 font-medium text-gray-900" th:text="${ws.name}">Meeting Room A</td>
+                <td class="px-6 py-4" th:text="${ws.type}">MEETING_ROOM</td>
+                <td class="px-6 py-4" th:text="${ws.pricePerHour} + ' UAH'">300.00 UAH</td>
+                <td class="px-6 py-4 text-right">
+                    <a th:href="@{/admin/workspaces/{id}/edit(id=${ws.id})}"
+                       class="text-brand-900 hover:text-blue-600 font-bold border border-brand-900 px-3 py-1 rounded-sm text-xs uppercase transition">
+                        Edit
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 </main>
 
 <footer th:replace="~{fragments/footer :: footer}"></footer>
