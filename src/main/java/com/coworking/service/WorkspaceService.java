@@ -44,6 +44,7 @@ public class WorkspaceService {
         WorkspaceDetail detail = WorkspaceDetail.builder()
                 .workspaceId(savedWorkspace.getId())
                 .description(dto.getDescription())
+                .imageUrl(dto.getImageUrl())
                 .amenities(dto.getAmenities())
                 .build();
 
@@ -70,6 +71,10 @@ public class WorkspaceService {
 
         detail.setDescription(dto.getDescription());
         detail.setAmenities(dto.getAmenities());
+
+        if (dto.getImageUrl() != null && !dto.getImageUrl().isEmpty()) {
+            detail.setImageUrl(dto.getImageUrl());
+        }
 
         workspaceDetailRepository.save(detail);
     }
@@ -104,6 +109,7 @@ public class WorkspaceService {
                             .pricePerHour(ws.getPricePerHour())
                             .capacity(ws.getCapacity())
                             .description(detail != null ? detail.getDescription() : "")
+                            .imageUrl(detail != null ? detail.getImageUrl() : null)
                             .amenities(detail != null ? detail.getAmenities() : null)
                             .build();
                 })
@@ -139,6 +145,7 @@ public class WorkspaceService {
                 .averageRating(averageRating)
                 .reviewCount(reviewCount)
                 .description(detail.getDescription() != null ? detail.getDescription() : "No description available.")
+                .imageUrl(detail.getImageUrl())
                 .amenities(detail.getAmenities() != null ? detail.getAmenities() : Collections.emptyMap())
                 .reviews(detail.getReviews() != null ? detail.getReviews() : new ArrayList<>())
                 .build();

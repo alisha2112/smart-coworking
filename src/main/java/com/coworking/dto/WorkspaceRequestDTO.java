@@ -11,7 +11,7 @@ public class WorkspaceRequestDTO {
     private String type;
     private BigDecimal pricePerHour;
     private Integer capacity;
-
     private String description;
+    private String imageUrl;
     private Map<String, Object> amenities;
 }

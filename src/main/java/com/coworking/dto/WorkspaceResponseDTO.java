@@ -20,10 +20,9 @@ public class WorkspaceResponseDTO {
     private String type;
     private BigDecimal pricePerHour;
     private Integer capacity;
-
     private String description;
+    private String imageUrl;
     private Map<String, Object> amenities;
-
     private Double averageRating;
     private Integer reviewCount;
     private List<Review> reviews;

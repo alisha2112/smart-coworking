@@ -20,10 +20,12 @@
 
         <div class="lg:col-span-2 space-y-8">
 
-            <div class="h-96 overflow-hidden rounded-sm shadow-sm">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+            <div class="h-96 overflow-hidden rounded-sm shadow-sm relative">
+                <img th:src="${#strings.isEmpty(workspace.imageUrl)} ? 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80' : (@{'/uploads/' + ${workspace.imageUrl}})"
                      alt="Workspace"
                      class="w-full h-full object-cover">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-60"></div>
             </div>
 
             <div>

@@ -19,7 +19,10 @@
         </div>
 
         <form th:action="${isEditMode} ? @{/admin/workspaces/{id}(id=${workspace.id})} : @{/admin/workspaces}"
-              method="post" th:object="${workspace}" class="space-y-6">
+              method="post"
+              th:object="${workspace}"
+              class="space-y-6"
+              enctype="multipart/form-data">
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="md:col-span-2">
@@ -27,7 +30,6 @@
                     <input type="text" th:field="*{name}" required
                            class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent placeholder-gray-300">
                 </div>
-
                 <div>
                     <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Type</label>
                     <select th:field="*{type}" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 bg-transparent">
@@ -36,13 +38,11 @@
                         <option value="PRIVATE_OFFICE">Private Office</option>
                     </select>
                 </div>
-
                 <div>
                     <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Capacity (people)</label>
                     <input type="number" th:field="*{capacity}" required min="1"
                            class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent">
                 </div>
-
                 <div>
                     <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Price per Hour (UAH)</label>
                     <input type="number" th:field="*{pricePerHour}" required step="0.01" min="0"
@@ -52,6 +52,19 @@
 
             <div class="pt-6 border-t border-gray-100">
                 <h3 class="text-sm font-bold text-brand-900 uppercase tracking-widest mb-4">Details & Amenities</h3>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Workspace Image</label>
+
+                    <div th:if="${workspace.imageUrl != null}" class="mb-2">
+                        <img th:src="@{'/uploads/' + ${workspace.imageUrl}}" alt="Current Image" class="h-20 w-32 object-cover rounded border border-gray-200">
+                        <span class="text-xs text-green-600">Current image uploaded</span>
+                    </div>
+
+                    <input type="file" name="image" accept="image/png, image/jpeg"
+                           class="w-full border border-gray-200 p-2 text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-900 hover:file:bg-brand-100">
+                    <p class="text-xs text-gray-400 mt-1">Allowed formats: PNG, JPG. Leave empty to keep current image.</p>
+                </div>
 
                 <div class="mb-6">
                     <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Description</label>
@@ -67,28 +80,24 @@
                                class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
                         <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">High-Speed WiFi</span>
                     </label>
-
                     <label class="flex items-center space-x-3 cursor-pointer group">
                         <input type="checkbox" name="amenityItems" value="Coffee"
                                th:checked="${workspace.amenities != null and workspace.amenities.containsKey('Coffee')}"
                                class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
                         <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">Unlimited Coffee</span>
                     </label>
-
                     <label class="flex items-center space-x-3 cursor-pointer group">
                         <input type="checkbox" name="amenityItems" value="Projector"
                                th:checked="${workspace.amenities != null and workspace.amenities.containsKey('Projector')}"
                                class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
                         <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">Projector / Screen</span>
                     </label>
-
                     <label class="flex items-center space-x-3 cursor-pointer group">
                         <input type="checkbox" name="amenityItems" value="Whiteboard"
                                th:checked="${workspace.amenities != null and workspace.amenities.containsKey('Whiteboard')}"
                                class="form-checkbox h-5 w-5 text-brand-900 rounded border-gray-300 focus:ring-brand-900">
                         <span class="text-sm text-gray-600 group-hover:text-brand-900 transition">Whiteboard</span>
                     </label>
-
                     <label class="flex items-center space-x-3 cursor-pointer group">
                         <input type="checkbox" name="amenityItems" value="AC"
                                th:checked="${workspace.amenities != null and workspace.amenities.containsKey('AC')}"

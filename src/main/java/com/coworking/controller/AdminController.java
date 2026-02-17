@@ -3,6 +3,7 @@ package com.coworking.controller;
 import com.coworking.dto.WorkspaceRequestDTO;
 import com.coworking.dto.WorkspaceResponseDTO;
 import com.coworking.service.BookingService;
+import com.coworking.service.FileStorageService;
 import com.coworking.service.LogService;
 import com.coworking.service.WorkspaceService;
 import lombok.RequiredArgsConstructor;
@@ -10,6 +11,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.HashMap;
@@ -24,6 +26,7 @@ public class AdminController {
     private final BookingService bookingService;
     private final LogService logService;
     private final WorkspaceService workspaceService;
+    private final FileStorageService fileStorageService;
 
     @GetMapping
     public String dashboard(Model model) {
@@ -41,7 +44,12 @@ public class AdminController {
 
     @PostMapping("/workspaces")
     public String createWorkspace(@ModelAttribute WorkspaceRequestDTO dto,
-                                  @RequestParam(required = false) List<String> amenityItems) {
+                                  @RequestParam(required = false) List<String> amenityItems,
+                                  @RequestParam("image")MultipartFile file) {
+        if (!file.isEmpty()) {
+            String fileName = fileStorageService.storeFile(file);
+            dto.setImageUrl(fileName);
+        }
 
         Map<String, Object> amenities = new HashMap<>();
         if (amenityItems != null) {
@@ -67,7 +75,13 @@ public class AdminController {
     @PostMapping("/workspaces/{id}")
     public String updateWorkspace(@PathVariable Long id,
                                   @ModelAttribute WorkspaceRequestDTO dto,
-                                  @RequestParam(required = false) List<String> amenityItems) {
+                                  @RequestParam(required = false) List<String> amenityItems,
+                                  @RequestParam("image")MultipartFile file) {
+        if (!file.isEmpty()) {
+            String fileName = fileStorageService.storeFile(file);
+            dto.setImageUrl(fileName);
+        }
+
         Map<String, Object> amenities = new HashMap<>();
         if (amenityItems != null) {
             for (String item : amenityItems) amenities.put(item, true);
