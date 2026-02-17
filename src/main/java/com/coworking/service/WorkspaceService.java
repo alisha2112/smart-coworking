@@ -74,6 +74,18 @@ public class WorkspaceService {
         workspaceDetailRepository.save(detail);
     }
 
+    @Transactional
+    public void deleteWorkspace(Long id) {
+        boolean hasBookings = bookingRepository.existsByWorkspaceId(id);
+
+        if (hasBookings) {
+            throw new IllegalStateException("Не можна видалити цю кімнату, оскільки з нею пов'язані бронювання. Спочатку скасуйте їх або архівуйте кімнату.");
+        }
+
+        workspaceDetailRepository.deleteByWorkspaceId(id);
+        workspaceRepository.deleteById(id);
+    }
+
     public List<WorkspaceResponseDTO> getAllWorkspaces() {
         List<Workspace> workspaces = workspaceRepository.findAll();
         List<WorkspaceDetail> details = workspaceDetailRepository.findAll();

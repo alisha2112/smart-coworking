@@ -9,4 +9,5 @@ import java.util.Optional;
 @Repository
 public interface WorkspaceDetailRepository extends MongoRepository<WorkspaceDetail, String> {
     Optional<WorkspaceDetail> findByWorkspaceId(Long workspaceId);
+    void deleteByWorkspaceId(Long workspaceId);
 }

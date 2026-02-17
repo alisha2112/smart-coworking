@@ -10,6 +10,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.HashMap;
 import java.util.List;
@@ -73,6 +74,20 @@ public class AdminController {
         }
         dto.setAmenities(amenities);
         workspaceService.updateWorkspace(id, dto);
+        return "redirect:/admin";
+    }
+
+    @PostMapping("/workspaces/{id}/delete")
+    public String deleteWorkspace(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            workspaceService.deleteWorkspace(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Кімнату успішно видалено!");
+        } catch (IllegalStateException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Сталася помилка при видаленні.");
+        }
+
         return "redirect:/admin";
     }
 }
