@@ -25,6 +25,7 @@ public class WorkspaceDetail {
     private Long workspaceId;
 
     private String description;
+    private String imageUrl;
     private Map<String, Object> amenities;
 
     @Builder.Default
