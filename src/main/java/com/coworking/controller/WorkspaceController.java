@@ -25,6 +25,6 @@ public class WorkspaceController {
 
     @GetMapping
     public ResponseEntity<List<WorkspaceResponseDTO>> getAll() {
-        return ResponseEntity.ok(workspaceService.getAllWorkspaces());
+        return ResponseEntity.ok(workspaceService.getAllWorkspaces(null, null));
     }
 }

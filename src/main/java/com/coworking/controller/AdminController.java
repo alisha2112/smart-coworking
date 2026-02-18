@@ -32,7 +32,7 @@ public class AdminController {
     public String dashboard(Model model) {
         model.addAttribute("bookings", bookingService.getAllBookings());
         model.addAttribute("logs", logService.getAllLogs());
-        model.addAttribute("workspaces", workspaceService.getAllWorkspaces());
+        model.addAttribute("workspaces", workspaceService.getAllWorkspaces(null, null));
         return "admin/admin";
     }
 

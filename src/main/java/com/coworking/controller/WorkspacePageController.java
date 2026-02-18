@@ -10,7 +10,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import java.math.BigDecimal;
 import java.security.Principal;
 import java.util.List;
 
@@ -22,8 +24,16 @@ public class WorkspacePageController {
     private final BookingService bookingService;
 
     @GetMapping("/catalog")
-    public String showCatalog(Model model) {
-        model.addAttribute("workspaces", workspaceService.getAllWorkspaces());
+    public String showCatalog(@RequestParam(required = false) String type,
+                              @RequestParam(required = false) BigDecimal maxPrice,
+                              Model model) {
+        if (type != null && type.isEmpty()) {
+            type = null;
+        }
+
+        model.addAttribute("workspaces", workspaceService.getAllWorkspaces(type, maxPrice));
+        model.addAttribute("selectedType", type);
+        model.addAttribute("selectedMaxPrice", maxPrice);
         return "catalog";
     }
 

@@ -13,6 +13,37 @@
         <h2 class="font-serif text-4xl text-brand-900">Available Workspaces</h2>
     </div>
 
+    <div class="max-w-4xl mx-auto mb-12">
+        <form th:action="@{/catalog}" method="get" class="bg-white p-6 rounded-sm shadow-lg border border-gray-100 flex flex-col md:flex-row gap-4 items-end justify-center">
+
+            <div class="w-full md:w-1/3">
+                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Room Type</label>
+                <select name="type" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 bg-transparent text-sm">
+                    <option value="">All Types</option>
+                    <option value="DESK" th:selected="${selectedType == 'DESK'}">Open Space Desk</option>
+                    <option value="MEETING_ROOM" th:selected="${selectedType == 'MEETING_ROOM'}">Meeting Room</option>
+                    <option value="PRIVATE_OFFICE" th:selected="${selectedType == 'PRIVATE_OFFICE'}">Private Office</option>
+                </select>
+            </div>
+
+            <div class="w-full md:w-1/3">
+                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Max Price (UAH)</label>
+                <input type="number" name="maxPrice" th:value="${selectedMaxPrice}" placeholder="e.g. 500"
+                       class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent text-sm">
+            </div>
+
+            <div class="w-full md:w-auto flex gap-2">
+                <button type="submit" class="bg-brand-900 text-white px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition shadow-md">
+                    Filter
+                </button>
+
+                <a href="/catalog" class="border border-gray-300 text-gray-500 px-4 py-2 text-xs font-bold uppercase tracking-widest hover:border-brand-900 hover:text-brand-900 transition">
+                    Reset
+                </a>
+            </div>
+        </form>
+    </div>
+
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
         <div th:each="ws : ${workspaces}" class="bg-white border border-gray-100 group hover:shadow-xl transition duration-500 ease-in-out flex flex-col">
