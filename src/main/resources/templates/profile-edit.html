@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="bg-brand-50 flex flex-col min-h-screen">
+
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<main class="container mx-auto px-6 py-12 flex-grow">
+
+    <div class="max-w-xl mx-auto bg-white p-8 border border-gray-100 shadow-xl rounded-sm">
+
+        <h1 class="font-serif text-3xl text-brand-900 mb-2">Edit Profile</h1>
+        <p class="text-xs text-gray-400 uppercase tracking-widest mb-8">Update your personal information</p>
+
+        <div th:if="${successMessage}" class="mb-6 bg-green-50 border-l-4 border-green-500 p-4 text-green-700 text-sm">
+            <span th:text="${successMessage}"></span>
+        </div>
+        <div th:if="${errorMessage}" class="mb-6 bg-red-50 border-l-4 border-red-500 p-4 text-red-700 text-sm">
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <form th:action="@{/profile/update}" method="post" class="space-y-6">
+
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Email Address (Cannot be changed)</label>
+                <input type="email" th:value="${user.email}" disabled
+                       class="w-full border-b border-gray-200 py-2 bg-gray-50 text-gray-500 cursor-not-allowed">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Full Name</label>
+                <input type="text" name="fullName" th:value="${user.fullName}" required
+                       class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent placeholder-gray-300">
+            </div>
+
+            <hr class="border-gray-100 my-6">
+
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">New Password</label>
+                <input type="password" name="password"
+                       class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent placeholder-gray-300"
+                       placeholder="Leave empty to keep current password">
+                <p class="text-[10px] text-gray-400 mt-1">Min. 6 characters recommended</p>
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-brand-900 text-white font-bold py-3 uppercase tracking-widest text-xs hover:bg-gray-800 transition duration-300 mt-4 shadow-lg">
+                Save Changes
+            </button>
+        </form>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>
