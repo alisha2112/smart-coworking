@@ -13,6 +13,8 @@ import com.coworking.repository.jpa.WorkspaceRepository;
 import com.coworking.repository.mongo.WorkspaceDetailRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -92,15 +94,14 @@ public class WorkspaceService {
         workspaceRepository.deleteById(id);
     }
 
-    public List<WorkspaceResponseDTO> getAllWorkspaces(String type, BigDecimal maxPrice) {
-        List<Workspace> workspaces = workspaceRepository.findByFilters(type, maxPrice);
+    public Page<WorkspaceResponseDTO> getAllWorkspaces(String type, BigDecimal maxPrice, Pageable pageable) {
+        Page<Workspace> workspacePage = workspaceRepository.findByFilters(type, maxPrice, pageable);
         List<WorkspaceDetail> details = workspaceDetailRepository.findAll();
 
         Map<Long, WorkspaceDetail> detailsMap = details.stream()
                 .collect(Collectors.toMap(WorkspaceDetail::getWorkspaceId, Function.identity()));
 
-        return workspaces.stream()
-                .map(ws -> {
+        return workspacePage.map(ws -> {
                     WorkspaceDetail detail = detailsMap.get(ws.getId());
 
                     return WorkspaceResponseDTO.builder()
@@ -113,8 +114,7 @@ public class WorkspaceService {
                             .imageUrl(detail != null ? detail.getImageUrl() : null)
                             .amenities(detail != null ? detail.getAmenities() : null)
                             .build();
-                })
-                .collect(Collectors.toList());
+                });
     }
 
     public WorkspaceResponseDTO getWorkspaceById(Long id) {

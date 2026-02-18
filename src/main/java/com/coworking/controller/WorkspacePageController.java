@@ -5,6 +5,8 @@ import com.coworking.model.entity.Booking;
 import com.coworking.service.BookingService;
 import com.coworking.service.WorkspaceService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,12 +28,16 @@ public class WorkspacePageController {
     @GetMapping("/catalog")
     public String showCatalog(@RequestParam(required = false) String type,
                               @RequestParam(required = false) BigDecimal maxPrice,
+                              @RequestParam(defaultValue = "0") int page,
+                              @RequestParam(defaultValue = "6") int size,
                               Model model) {
         if (type != null && type.isEmpty()) {
             type = null;
         }
 
-        model.addAttribute("workspaces", workspaceService.getAllWorkspaces(type, maxPrice));
+        Pageable pageable = PageRequest.of(page, size);
+
+        model.addAttribute("workspaces", workspaceService.getAllWorkspaces(type, maxPrice, pageable));
         model.addAttribute("selectedType", type);
         model.addAttribute("selectedMaxPrice", maxPrice);
         return "catalog";

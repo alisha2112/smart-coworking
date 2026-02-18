@@ -4,6 +4,7 @@ import com.coworking.dto.WorkspaceRequestDTO;
 import com.coworking.dto.WorkspaceResponseDTO;
 import com.coworking.service.WorkspaceService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -25,6 +26,6 @@ public class WorkspaceController {
 
     @GetMapping
     public ResponseEntity<List<WorkspaceResponseDTO>> getAll() {
-        return ResponseEntity.ok(workspaceService.getAllWorkspaces(null, null));
+        return ResponseEntity.ok(workspaceService.getAllWorkspaces(null, null, Pageable.unpaged()).getContent());
     }
 }

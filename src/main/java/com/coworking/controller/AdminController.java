@@ -7,6 +7,7 @@ import com.coworking.service.FileStorageService;
 import com.coworking.service.LogService;
 import com.coworking.service.WorkspaceService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -32,7 +33,7 @@ public class AdminController {
     public String dashboard(Model model) {
         model.addAttribute("bookings", bookingService.getAllBookings());
         model.addAttribute("logs", logService.getAllLogs());
-        model.addAttribute("workspaces", workspaceService.getAllWorkspaces(null, null));
+        model.addAttribute("workspaces", workspaceService.getAllWorkspaces(null, null, Pageable.unpaged()).getContent());
         return "admin/admin";
     }
 
