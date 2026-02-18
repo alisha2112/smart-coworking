@@ -15,6 +15,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -91,8 +92,8 @@ public class WorkspaceService {
         workspaceRepository.deleteById(id);
     }
 
-    public List<WorkspaceResponseDTO> getAllWorkspaces() {
-        List<Workspace> workspaces = workspaceRepository.findAll();
+    public List<WorkspaceResponseDTO> getAllWorkspaces(String type, BigDecimal maxPrice) {
+        List<Workspace> workspaces = workspaceRepository.findByFilters(type, maxPrice);
         List<WorkspaceDetail> details = workspaceDetailRepository.findAll();
 
         Map<Long, WorkspaceDetail> detailsMap = details.stream()
