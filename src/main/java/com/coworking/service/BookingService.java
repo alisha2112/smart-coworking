@@ -74,6 +74,28 @@ public class BookingService {
         bookingRepository.save(booking);
     }
 
+    @Transactional
+    public void cancelBookingByUser(Long bookingId, String userEmail) {
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new IllegalArgumentException("Booking not found"));
+
+        if (!booking.getUser().getEmail().equals(userEmail)) {
+            throw new SecurityException("Ви не можете скасувати чуже бронювання!");
+        }
+
+        if (booking.getStatus() == BookingStatus.CANCELLED) {
+            throw new IllegalArgumentException("Бронювання вже скасовано.");
+        }
+
+        LocalDateTime deadline = LocalDateTime.now().plusHours(24);
+        if (booking.getStartTime().isBefore(deadline)) {
+            throw new IllegalStateException("Скасування можливе не пізніше ніж за 24 години до початку.");
+        }
+
+        booking.setStatus(BookingStatus.CANCELLED);
+        bookingRepository.save(booking);
+    }
+
     public List<Booking> getUserBookings(String email) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));

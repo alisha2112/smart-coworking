@@ -7,6 +7,7 @@ import com.coworking.repository.jpa.UserRepository; // Потрібен, щоб 
 import com.coworking.service.BookingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -43,5 +44,21 @@ public class BookingPageController {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
             return "redirect:/workspaces/" + bookingRequest.getWorkspaceId();
         }
+    }
+
+    @PostMapping("/{id}/cancel")
+    public String cancelMyBooking(@PathVariable Long id,
+                                  Principal principal,
+                                  RedirectAttributes redirectAttributes) {
+        try {
+            bookingService.cancelBookingByUser(id, principal.getName());
+            redirectAttributes.addFlashAttribute("successMessage", "Бронювання успішно скасовано.");
+        } catch (IllegalStateException | SecurityException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Щось пішло не так.");
+        }
+
+        return "redirect:/my-bookings";
     }
 }
