@@ -9,6 +9,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
+import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.TimeZone;
@@ -16,6 +17,7 @@ import java.util.TimeZone;
 @SpringBootApplication
 @EnableJpaRepositories(basePackages = "com.coworking.repository.jpa")
 @EnableMongoRepositories(basePackages = "com.coworking.repository.mongo")
+@EnableAsync
 public class SmartCoworkingApplication {
 	public static void main(String[] args) {
 		TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
