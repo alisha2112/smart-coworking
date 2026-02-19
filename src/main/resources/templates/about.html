@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body class="bg-brand-50 flex flex-col min-h-screen">
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<main class="container mx-auto px-6 py-12 flex-grow max-w-4xl">
+    <h1 class="font-serif text-4xl text-brand-900 mb-6">Про Smart Coworking</h1>
+
+    <div class="prose prose-lg text-gray-600">
+        <p class="mb-4">
+            Smart Coworking — це простір, створений для людей, які цінують комфорт, технології та продуктивність.
+            Ми відкрилися у 2026 році з метою змінити уявлення про роботу в офісі.
+        </p>
+        <p class="mb-4">
+            Наша місія — надати фрілансерам, стартапам та віддаленим командам ідеальне середовище для зростання.
+            Ми поєднали затишок кав'ярні з функціональністю бізнес-центру класу А.
+        </p>
+
+        <h3 class="text-xl font-bold text-brand-900 mt-8 mb-4">Наші цінності</h3>
+        <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Спільнота:</strong> Ми більше ніж просто столи та стільці.</li>
+            <li><strong>Технології:</strong> Швидкий інтернет та зручне бронювання.</li>
+            <li><strong>Гнучкість:</strong> Працюйте годину або рік.</li>
+        </ul>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

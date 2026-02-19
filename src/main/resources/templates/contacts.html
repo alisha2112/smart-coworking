@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body class="bg-brand-50 flex flex-col min-h-screen">
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<main class="container mx-auto px-6 py-12 flex-grow max-w-4xl">
+    <h1 class="font-serif text-4xl text-brand-900 mb-8">Зв'яжіться з нами</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div class="space-y-6">
+            <div>
+                <h3 class="font-bold text-gray-900 uppercase tracking-widest text-xs mb-1">Адреса</h3>
+                <p class="text-gray-600">вул. Інноваційна, 42<br>Київ, Україна, 02000</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-gray-900 uppercase tracking-widest text-xs mb-1">Телефон</h3>
+                <p class="text-gray-600">+38 (044) 123-45-67</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-gray-900 uppercase tracking-widest text-xs mb-1">Email</h3>
+                <p class="text-gray-600">hello@smartcoworking.com</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-gray-900 uppercase tracking-widest text-xs mb-1">Години роботи</h3>
+                <p class="text-gray-600">Пн-Нд: 08:00 - 22:00</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-200 h-64 md:h-auto rounded-sm flex items-center justify-center text-gray-500">
+            <span class="text-sm uppercase tracking-widest">[Map Placeholder]</span>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

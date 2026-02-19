@@ -1,12 +1,38 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<footer th:fragment="footer" class="bg-white border-t border-gray-100 py-8 mt-auto">
-    <div class="container mx-auto text-center">
-        <p class="font-serif text-brand-900 text-lg mb-2">Smart Coworking.</p>
-        <p class="text-xs text-gray-400 tracking-wide uppercase">
-            &copy; 2026 All rights reserved.
-        </p>
+<footer th:fragment="footer" class="bg-white border-t border-gray-100 pt-12 pb-8 mt-auto">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div class="text-center md:text-left">
+                <h4 class="font-serif text-xl text-brand-900 mb-2">Smart Coworking.</h4>
+                <p class="text-gray-400 text-xs leading-relaxed max-w-xs mx-auto md:mx-0">
+                    Сучасний простір для роботи, творчості та розвитку вашого бізнесу.
+                </p>
+            </div>
+
+            <div class="text-center">
+                <h5 class="font-bold text-xs text-gray-900 uppercase tracking-widest mb-4">Меню</h5>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li><a href="/catalog" class="hover:text-brand-900 transition">Кімнати</a></li>
+                    <li><a href="/about" class="hover:text-brand-900 transition">Про нас</a></li>
+                    <li><a href="/rules" class="hover:text-brand-900 transition">Правила</a></li>
+                </ul>
+            </div>
+
+            <div class="text-center md:text-right">
+                <h5 class="font-bold text-xs text-gray-900 uppercase tracking-widest mb-4">Підтримка</h5>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li><a href="/contacts" class="hover:text-brand-900 transition">Контакти</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-100 pt-8 text-center">
+            <p class="text-[10px] text-gray-400 tracking-widest uppercase">
+                &copy; 2026 Smart Coworking. All rights reserved.
+            </p>
+        </div>
     </div>
 </footer>
 </body>

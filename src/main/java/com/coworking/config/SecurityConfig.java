@@ -24,7 +24,9 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/catalog", "/workspaces/**","/login", "/register","/css/**", "/js/**", "/images/**","/favicon.ico", "/error").permitAll()
+                        .requestMatchers("/", "/catalog", "/workspaces/**","/login", "/register",
+                                "/css/**", "/js/**", "/images/**","/favicon.ico", "/error", "/about",
+                                "/contacts", "/rules").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

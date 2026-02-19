@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Service
@@ -23,6 +24,7 @@ public class BookingService {
     private final UserRepository userRepository;
     private final WorkspaceRepository workspaceRepository;
     private final LogService logService;
+    private final EmailService emailService;
 
     public void createBooking(Long userId, Long workspaceId, LocalDateTime start, LocalDateTime end) {
         if (!start.isBefore(end)) {
@@ -59,6 +61,18 @@ public class BookingService {
                 "BOOKING_CREATED",
                 "User booked workspace ID: " + workspaceId + " from " + start + " to " + end
         );
+
+        String subject = "Smart Coworking: Підтвердження бронювання";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+        String message = String.format(
+                "Вітаємо, %s!\n\nВи успішно забронювали кімнату '%s'.\nЧас: з %s до %s.\n\nЧекаємо на вас!",
+                user.getFullName() != null ? user.getFullName() : "Клієнт",
+                workspace.getName(),
+                start.format(formatter),
+                end.format(formatter)
+        );
+
+        emailService.sendBookingConfirmation(user.getEmail(), subject, message);
     }
 
     @Transactional

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body class="bg-brand-50 flex flex-col min-h-screen">
+<nav th:replace="~{fragments/header :: header}"></nav>
+
+<main class="container mx-auto px-6 py-12 flex-grow max-w-4xl">
+    <h1 class="font-serif text-4xl text-brand-900 mb-6">Правила простору</h1>
+
+    <div class="space-y-6 text-gray-600">
+        <div class="border-l-4 border-brand-900 pl-4">
+            <h3 class="font-bold text-brand-900 text-lg">1. Тиша та повага</h3>
+            <p>У зоні Open Space просимо дотримуватися тиші. Для дзвінків використовуйте Phone Booths.</p>
+        </div>
+
+        <div class="border-l-4 border-brand-900 pl-4">
+            <h3 class="font-bold text-brand-900 text-lg">2. Чистота</h3>
+            <p>Будь ласка, прибирайте за собою чашки та сміття. Залишайте робоче місце таким, яким хотіли б його бачити.</p>
+        </div>
+
+        <div class="border-l-4 border-brand-900 pl-4">
+            <h3 class="font-bold text-brand-900 text-lg">3. Бронювання</h3>
+            <p>Займайте лише ті місця, які ви забронювали. Скасування броні можливе за 24 години.</p>
+        </div>
+
+        <div class="border-l-4 border-brand-900 pl-4">
+            <h3 class="font-bold text-brand-900 text-lg">4. Гості</h3>
+            <p>Ви можете приводити гостей для зустрічей у переговорних кімнатах.</p>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
