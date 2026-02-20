@@ -26,7 +26,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/catalog", "/workspaces/**","/login", "/register",
                                 "/css/**", "/js/**", "/images/**","/favicon.ico", "/error", "/about",
-                                "/contacts", "/rules").permitAll()
+                                "/contacts", "/rules", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
