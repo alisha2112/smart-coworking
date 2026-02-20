@@ -6,11 +6,13 @@ import com.coworking.service.BookingService;
 import com.coworking.service.FileStorageService;
 import com.coworking.service.LogService;
 import com.coworking.service.WorkspaceService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -44,9 +46,16 @@ public class AdminController {
     }
 
     @PostMapping("/workspaces")
-    public String createWorkspace(@ModelAttribute WorkspaceRequestDTO dto,
+    public String createWorkspace(@Valid @ModelAttribute("workspace") WorkspaceRequestDTO dto,
+                                  BindingResult bindingResult,
                                   @RequestParam(required = false) List<String> amenityItems,
-                                  @RequestParam("image")MultipartFile file) {
+                                  @RequestParam("image") org.springframework.web.multipart.MultipartFile file,
+                                  org.springframework.ui.Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("isEditMode", false);
+            return "admin/workspace-form";
+        }
+
         if (!file.isEmpty()) {
             String fileName = fileStorageService.storeFile(file);
             dto.setImageUrl(fileName);
@@ -54,15 +63,12 @@ public class AdminController {
 
         Map<String, Object> amenities = new HashMap<>();
         if (amenityItems != null) {
-            for (String item : amenityItems) {
-                amenities.put(item, true);
-            }
+            for (String item : amenityItems) amenities.put(item, true);
         }
         dto.setAmenities(amenities);
 
         workspaceService.createWorkspace(dto);
-
-        return "redirect:/catalog";
+        return "redirect:/admin";
     }
 
     @GetMapping("/workspaces/{id}/edit")
@@ -75,9 +81,16 @@ public class AdminController {
 
     @PostMapping("/workspaces/{id}")
     public String updateWorkspace(@PathVariable Long id,
-                                  @ModelAttribute WorkspaceRequestDTO dto,
+                                  @Valid @ModelAttribute("workspace") WorkspaceRequestDTO dto,
+                                  BindingResult bindingResult,
                                   @RequestParam(required = false) List<String> amenityItems,
-                                  @RequestParam("image")MultipartFile file) {
+                                  @RequestParam("image") MultipartFile file,
+                                  Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("isEditMode", true);
+            return "admin/workspace-form";
+        }
+
         if (!file.isEmpty()) {
             String fileName = fileStorageService.storeFile(file);
             dto.setImageUrl(fileName);
@@ -89,6 +102,7 @@ public class AdminController {
         }
         dto.setAmenities(amenities);
         workspaceService.updateWorkspace(id, dto);
+
         return "redirect:/admin";
     }
 

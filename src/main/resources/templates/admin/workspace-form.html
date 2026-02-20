@@ -40,13 +40,17 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Capacity (people)</label>
-                    <input type="number" th:field="*{capacity}" required min="1"
-                           class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent">
+                    <input type="number" th:field="*{capacity}" required
+                           class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent"
+                           th:classappend="${#fields.hasErrors('capacity')} ? 'border-red-500' : ''">
+                    <p th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}" class="text-xs text-red-500 mt-1"></p>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Price per Hour (UAH)</label>
-                    <input type="number" th:field="*{pricePerHour}" required step="0.01" min="0"
-                           class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent">
+                    <input type="number" th:field="*{pricePerHour}" required step="0.01"
+                           class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-900 transition bg-transparent"
+                           th:classappend="${#fields.hasErrors('pricePerHour')} ? 'border-red-500' : ''">
+                    <p th:if="${#fields.hasErrors('pricePerHour')}" th:errors="*{pricePerHour}" class="text-xs text-red-500 mt-1"></p>
                 </div>
             </div>
 

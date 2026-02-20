@@ -99,7 +99,11 @@ public class WorkspaceService {
         List<WorkspaceDetail> details = workspaceDetailRepository.findAll();
 
         Map<Long, WorkspaceDetail> detailsMap = details.stream()
-                .collect(Collectors.toMap(WorkspaceDetail::getWorkspaceId, Function.identity()));
+                .collect(Collectors.toMap(
+                        WorkspaceDetail::getWorkspaceId,
+                        java.util.function.Function.identity(),
+                        (existing, replacement) -> existing
+                ));
 
         return workspacePage.map(ws -> {
                     WorkspaceDetail detail = detailsMap.get(ws.getId());
